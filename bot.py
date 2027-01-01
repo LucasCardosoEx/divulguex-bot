@@ -24,6 +24,8 @@ from discord import app_commands
 from discord.ext import tasks
 from dotenv import load_dotenv
 
+import site_diex
+
 load_dotenv()
 
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
@@ -443,6 +445,7 @@ class LiveBot(discord.Client):
         await self.tree.sync()
         await emojis_do_bot()  # carrega os emojis do bot já na inicialização (aparece no log)
         self.verificar.start()
+        site_diex.iniciar(self, todos_servidores)
 
     async def close(self):
         if self.sessao:
